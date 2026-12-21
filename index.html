@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Task Manager</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header id="app-header" class="app-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 11l3 3L22 4"></path>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1 id="app-title" class="app-title">Student Task Manager</h1>
+          <p class="app-subtitle">Academic Planner &amp; Assignment Dashboard</p>
+        </div>
+      </div>
+
+      <nav class="header-nav" aria-label="Dashboard navigation">
+        <a href="#summary-section" class="nav-link">Overview</a>
+        <a href="#add-task-section" class="nav-link">Add Task</a>
+        <a href="#task-list-section" class="nav-link">My Tasks</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container dashboard-main">
+    <!-- Summary Statistics Section -->
+    <section id="summary-section" class="summary-section" aria-labelledby="summary-heading">
+      <h2 id="summary-heading" class="visually-hidden">Task Summary</h2>
+      <div class="summary-grid">
+        <article id="total-tasks-card" class="summary-card summary-card--total">
+          <div class="summary-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+              <path d="M7 9h10"></path>
+              <path d="M7 13h6"></path>
+            </svg>
+          </div>
+          <div class="summary-content">
+            <p class="summary-label">Total Tasks</p>
+            <p id="total-tasks-count" class="summary-value">3</p>
+          </div>
+        </article>
+
+        <article id="pending-tasks-card" class="summary-card summary-card--pending">
+          <div class="summary-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"></circle>
+              <polyline points="12 7 12 12 15.5 14"></polyline>
+            </svg>
+          </div>
+          <div class="summary-content">
+            <p class="summary-label">Pending Tasks</p>
+            <p id="pending-tasks-count" class="summary-value">2</p>
+          </div>
+        </article>
+
+        <article id="completed-tasks-card" class="summary-card summary-card--completed">
+          <div class="summary-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+              <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
+          </div>
+          <div class="summary-content">
+            <p class="summary-label">Completed Tasks</p>
+            <p id="completed-tasks-count" class="summary-value">1</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Main Dashboard Workspace -->
+    <div class="workspace-grid">
+      <!-- Add Task Form Card -->
+      <section id="add-task-section" class="panel add-task-panel" aria-labelledby="add-task-heading">
+        <div class="panel-header">
+          <h2 id="add-task-heading" class="panel-title">Add New Task</h2>
+          <p class="panel-description">Schedule an assignment, exam prep, or study goal.</p>
+        </div>
+
+        <form id="add-task-form" class="task-form" action="#" method="post">
+          <div class="form-group">
+            <label for="task-title" class="form-label">Task Title</label>
+            <input
+              type="text"
+              id="task-title"
+              name="taskTitle"
+              class="form-control"
+              placeholder="e.g., Complete Calculus Problem Set 4"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="task-subject" class="form-label">Subject</label>
+            <input
+              type="text"
+              id="task-subject"
+              name="taskSubject"
+              class="form-control"
+              placeholder="e.g., Mathematics"
+              required
+            >
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="task-due-date" class="form-label">Due Date</label>
+              <input
+                type="date"
+                id="task-due-date"
+                name="taskDueDate"
+                class="form-control"
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="task-priority" class="form-label">Priority</label>
+              <select id="task-priority" name="taskPriority" class="form-control" required>
+                <option value="low">Low</option>
+                <option value="medium" selected>Medium</option>
+                <option value="high">High</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" id="add-task-btn" class="btn btn-primary btn-full">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            <span>Add Task</span>
+          </button>
+        </form>
+      </section>
+
+      <!-- Task List & Filters Card -->
+      <section id="task-list-section" class="panel task-list-panel" aria-labelledby="task-list-heading">
+        <div class="panel-header panel-header--inline">
+          <div>
+            <h2 id="task-list-heading" class="panel-title">Your Tasks</h2>
+            <p class="panel-description">Track pending coursework and completed milestones.</p>
+          </div>
+
+          <div id="task-filters" class="filter-group" role="group" aria-label="Filter tasks by status">
+            <button type="button" id="filter-all" class="filter-btn active" data-filter="all" aria-pressed="true">
+              All
+            </button>
+            <button type="button" id="filter-pending" class="filter-btn" data-filter="pending" aria-pressed="false">
+              Pending
+            </button>
+            <button type="button" id="filter-completed" class="filter-btn" data-filter="completed" aria-pressed="false">
+              Completed
+            </button>
+          </div>
+        </div>
+
+        <ul id="task-list" class="task-list">
+          <!-- Sample Pending Task (High Priority) -->
+          <li id="task-item-1" class="task-item" data-status="pending" data-priority="high">
+            <div class="task-main">
+              <div class="task-top">
+                <h3 class="task-title">Submit Data Structures Lab Report</h3>
+                <span class="badge badge-priority badge-priority--high">High</span>
+              </div>
+              <div class="task-meta">
+                <span class="meta-item meta-subject">Computer Science</span>
+                <span class="meta-divider" aria-hidden="true">&bull;</span>
+                <span class="meta-item meta-date">Due: Dec 24, 2026</span>
+                <span class="meta-divider" aria-hidden="true">&bull;</span>
+                <span class="status-pill status-pill--pending">Pending</span>
+              </div>
+            </div>
+            <div class="task-actions">
+              <button
+                type="button"
+                id="complete-btn-1"
+                class="btn btn-action btn-complete task-complete-btn"
+                aria-label="Mark Submit Data Structures Lab Report as completed"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                <span>Complete</span>
+              </button>
+              <button
+                type="button"
+                id="delete-btn-1"
+                class="btn btn-action btn-delete task-delete-btn"
+                aria-label="Delete Submit Data Structures Lab Report"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="3 6 5 6 21 6"></polyline>
+                  <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                  <path d="M10 11v6"></path>
+                  <path d="M14 11v6"></path>
+                  <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path>
+                </svg>
+                <span>Delete</span>
+              </button>
+            </div>
+          </li>
+
+          <!-- Sample Pending Task (Medium Priority) -->
+          <li id="task-item-2" class="task-item" data-status="pending" data-priority="medium">
+            <div class="task-main">
+              <div class="task-top">
+                <h3 class="task-title">Review Organic Chemistry Chapter 5</h3>
+                <span class="badge badge-priority badge-priority--medium">Medium</span>
+              </div>
+              <div class="task-meta">
+                <span class="meta-item meta-subject">Chemistry</span>
+                <span class="meta-divider" aria-hidden="true">&bull;</span>
+                <span class="meta-item meta-date">Due: Dec 27, 2026</span>
+                <span class="meta-divider" aria-hidden="true">&bull;</span>
+                <span class="status-pill status-pill--pending">Pending</span>
+              </div>
+            </div>
+            <div class="task-actions">
+              <button
+                type="button"
+                id="complete-btn-2"
+                class="btn btn-action btn-complete task-complete-btn"
+                aria-label="Mark Review Organic Chemistry Chapter 5 as completed"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                <span>Complete</span>
+              </button>
+              <button
+                type="button"
+                id="delete-btn-2"
+                class="btn btn-action btn-delete task-delete-btn"
+                aria-label="Delete Review Organic Chemistry Chapter 5"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="3 6 5 6 21 6"></polyline>
+                  <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                  <path d="M10 11v6"></path>
+                  <path d="M14 11v6"></path>
+                  <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path>
+                </svg>
+                <span>Delete</span>
+              </button>
+            </div>
+          </li>
+
+          <!-- Sample Completed Task (Low Priority) -->
+          <li id="task-item-3" class="task-item task-item--completed" data-status="completed" data-priority="low">
+            <div class="task-main">
+              <div class="task-top">
+                <h3 class="task-title">Prepare History Presentation Outline</h3>
+                <span class="badge badge-priority badge-priority--low">Low</span>
+              </div>
+              <div class="task-meta">
+                <span class="meta-item meta-subject">World History</span>
+                <span class="meta-divider" aria-hidden="true">&bull;</span>
+                <span class="meta-item meta-date">Due: Dec 20, 2026</span>
+                <span class="meta-divider" aria-hidden="true">&bull;</span>
+                <span class="status-pill status-pill--completed">Completed</span>
+              </div>
+            </div>
+            <div class="task-actions">
+              <button
+                type="button"
+                id="complete-btn-3"
+                class="btn btn-action btn-complete task-complete-btn is-completed"
+                aria-label="Mark Prepare History Presentation Outline as pending"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                <span>Completed</span>
+              </button>
+              <button
+                type="button"
+                id="delete-btn-3"
+                class="btn btn-action btn-delete task-delete-btn"
+                aria-label="Delete Prepare History Presentation Outline"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="3 6 5 6 21 6"></polyline>
+                  <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                  <path d="M10 11v6"></path>
+                  <path d="M14 11v6"></path>
+                  <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path>
+                </svg>
+                <span>Delete</span>
+              </button>
+            </div>
+          </li>
+        </ul>
+
+        <div id="empty-state" class="empty-state" hidden>
+          <p class="empty-state-title">No tasks found</p>
+          <p class="empty-state-text">Add a new task using the form or switch the active filter.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    <div class="container footer-inner">
+      <p>Student Task Manager &bull; Built for focused academic productivity</p>
+    </div>
+  </footer>
+</body>
+</html>
